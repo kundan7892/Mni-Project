@@ -1518,23 +1518,56 @@ function Home() {
       <MarqueeTicker />
 
       {/* ── FRAMED FLEET SPOTLIGHT SLIDER ──────────────────────────────── */}
-      <section className="bg-[#050508] py-8 sm:py-12">
+      <section className="relative bg-[#050508] pt-5 pb-8 sm:pt-7 sm:pb-10">
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[1px] pointer-events-none"
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,240,255,0.35), transparent)' }}
+        />
         <div className="max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16">
-          <div className="flex items-center justify-between mb-4">
-            <span
-              className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00f0ff]"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
-              Featured Fleet Spotlight
-            </span>
-            <Link
-              to="/drones"
-              className="text-[11px] sm:text-xs font-medium text-white/55 hover:text-[#00f0ff] transition-colors"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
-            >
-              View All Models →
-            </Link>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div>
+              <span
+                className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00f0ff] mb-1"
+                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
+                Featured Fleet Spotlight
+              </span>
+              <h2
+                className="text-[22px] sm:text-[28px] font-bold text-white tracking-tight leading-tight"
+                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+              >
+                Mission-Ready{' '}
+                <span
+                  style={{
+                    background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  Aircraft
+                </span>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {['4K–8K Cinema', 'Thermal', '10 kg Lift'].map((tag) => (
+                <span
+                  key={tag}
+                  className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] text-white/55 border border-white/10 bg-white/[0.03]"
+                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                >
+                  {tag}
+                </span>
+              ))}
+              <Link
+                to="/drones"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-[#00f0ff] border border-[#00f0ff]/30 bg-[#00f0ff]/[0.06] hover:bg-[#00f0ff]/[0.14] transition-all"
+                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              >
+                View All Models →
+              </Link>
+            </div>
           </div>
           <div
             className="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10"
