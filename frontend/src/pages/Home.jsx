@@ -1306,12 +1306,47 @@ const HERO_VIDEO_SOURCES = [
   },
 ]
 
+const HERO_MISSIONS = [
+  {
+    id: 'cinema',
+    tab: 'Cinema 8K',
+    name: 'Phantom Pro X',
+    tagline: 'Dual-camera 8K RAW aerial cinema rig',
+    image: '/drone-phantom-top.png',
+    flight: '45 min',
+    spec: '8K / 60fps',
+    price: '₹2,500',
+  },
+  {
+    id: 'heavy',
+    tab: 'Heavy-Lift',
+    name: 'Raptor X Tactical',
+    tagline: 'Industrial 10 kg payload carrier with fail-safe',
+    image: '/drone-red-top.jpg',
+    flight: '50 min',
+    spec: '10 kg Lift',
+    price: '₹6,500',
+  },
+  {
+    id: 'thermal',
+    tab: 'Thermal RTK',
+    name: 'Aero X4 Survey',
+    tagline: '2 cm RTK GPS precision & thermal mapping',
+    image: '/drone-aero-x4-front.png',
+    flight: '42 min',
+    spec: 'Thermal + RTK',
+    price: '₹4,200',
+  },
+]
+
 function AerialVideoHero() {
   const videoRef = useRef(null)
   const [sceneIdx, setSceneIdx] = useState(0)
+  const [missionIdx, setMissionIdx] = useState(0)
   const [showBrandCard, setShowBrandCard] = useState(false)
   const [videoReady, setVideoReady] = useState(false)
   const bumperTimerRef = useRef(null)
+  const activeMission = HERO_MISSIONS[missionIdx]
 
   useEffect(() => {
     return () => {
@@ -1413,65 +1448,80 @@ function AerialVideoHero() {
         </div>
       </div>
 
-      {/* Dark left-to-right + bottom cinematic scrims so text pops cleanly */}
+      {/* Subtle top & bottom cinematic vignettes — keeps video bright & visible */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(90deg, rgba(5,5,8,0.88) 0%, rgba(5,5,8,0.56) 50%, rgba(5,5,8,0.28) 100%)',
+            'radial-gradient(ellipse 65% 55% at 50% 48%, rgba(5,5,8,0.48) 0%, rgba(5,5,8,0.22) 60%, rgba(5,5,8,0.55) 100%)',
         }}
       />
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(5,5,8,0.65) 0%, transparent 25%, transparent 65%, #050508 100%)',
+            'linear-gradient(180deg, rgba(5,5,8,0.68) 0%, transparent 26%, transparent 68%, #050508 100%)',
         }}
       />
 
-      {/* Foreground Content */}
-      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-24 pb-16 flex flex-col justify-end sm:justify-center">
-        <div className="max-w-2xl space-y-5">
-          <h1
-            className="text-[36px] sm:text-[54px] lg:text-[66px] font-bold text-white leading-[1.06] tracking-tight drop-shadow-lg"
-            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+      {/* Foreground Content — Centered, Minimal, Flagship Cinematic */}
+      <div className="relative z-10 h-full max-w-[1100px] mx-auto px-5 sm:px-10 pt-24 pb-16 flex flex-col items-center justify-center text-center">
+        <h1
+          className="text-[38px] sm:text-[58px] lg:text-[72px] font-bold text-white leading-[1.04] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+          style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+        >
+          Creating The{' '}
+          <span
+            style={{
+              background: 'linear-gradient(90deg, #ffffff 0%, #00f0ff 55%, #38bdf8 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
           >
-            Creating The{' '}
-            <span
-              style={{
-                background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Future of Flight
-            </span>
-          </h1>
+            Future of Flight
+          </span>
+        </h1>
 
-          <p className="text-[14px] sm:text-[17px] text-white/80 leading-relaxed max-w-xl">
-            Enterprise-grade camera, thermal, mapping, and heavy-lift drones available for instant daily rental from verified local hubs.
-          </p>
+        <p className="mt-4 text-[14px] sm:text-[18px] text-white/85 leading-relaxed max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          Cinema, thermal, mapping, and heavy-lift drones available for instant daily rental from verified local hubs.
+        </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              to="/drones"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold text-[#001a2e] transition-all hover:opacity-90 hover:scale-[1.02] active:scale-95"
-              style={{
-                background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
-                boxShadow: '0 0 24px rgba(0,240,255,0.35)',
-              }}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>flight_takeoff</span>
-              Explore Fleet
-            </Link>
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-semibold text-white border border-white/25 bg-black/45 backdrop-blur-md hover:border-[#00f0ff]/50 hover:bg-black/65 transition-all"
-            >
-              How It Works
-              <span className="material-symbols-outlined" style={{ fontSize: '17px' }}>arrow_forward</span>
-            </Link>
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-3.5 mt-7">
+          <Link
+            to="/drones"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-[13px] sm:text-[14px] font-bold text-[#001a2e] transition-all hover:opacity-95 hover:scale-[1.03] active:scale-95"
+            style={{
+              background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
+              boxShadow: '0 0 30px rgba(0,240,255,0.4)',
+            }}
+          >
+            <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>flight_takeoff</span>
+            Explore Fleet
+          </Link>
+          <Link
+            to="/how-it-works"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-[13px] sm:text-[14px] font-semibold text-white border border-white/30 bg-black/35 backdrop-blur-md hover:border-[#00f0ff]/60 hover:bg-black/55 transition-all"
+          >
+            How It Works
+            <span className="material-symbols-outlined" style={{ fontSize: '17px' }}>arrow_forward</span>
+          </Link>
+        </div>
+
+        {/* Sleek floating glass pill strip */}
+        <div
+          className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-5 py-2 rounded-full border border-white/15 bg-black/40 backdrop-blur-md text-[11px] text-white/80"
+          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4ae176] animate-pulse" />
+            500+ Ready Drones
+          </span>
+          <span className="text-white/25">·</span>
+          <span>DGCA Certified</span>
+          <span className="text-white/25">·</span>
+          <span>Same-Day Dispatch</span>
+          <span className="text-white/25 hidden sm:inline">·</span>
+          <span className="hidden sm:inline text-[#00f0ff]">4.9 ★ Rated</span>
         </div>
       </div>
 
