@@ -389,7 +389,7 @@ export function DroneBlueprint3D() {
       className="relative overflow-hidden border-t border-white/[0.06]"
       style={{ background: "linear-gradient(180deg, #050508 0%, #080a0f 50%, #050508 100%)" }}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-8 pb-6 sm:pt-10 sm:pb-8">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-8">
           <span

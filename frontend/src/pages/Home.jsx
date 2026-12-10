@@ -358,9 +358,8 @@ function HeroSlider() {
             aria-label={`Slide ${i + 1}`}
           >
             <span
-              className={`block rounded-full transition-all duration-300 ${
-                i === current ? 'w-6 h-1 bg-white' : 'w-1 h-1 bg-white/35 hover:bg-white/60'
-              }`}
+              className={`block rounded-full transition-all duration-300 ${i === current ? 'w-6 h-1 bg-white' : 'w-1 h-1 bg-white/35 hover:bg-white/60'
+                }`}
             />
           </button>
         ))}
@@ -413,10 +412,10 @@ function DroneVideoSection() {
         {/* Use-case pills */}
         <div className="flex flex-wrap justify-center gap-2">
           {[
-            { icon: `grass`,      label: `Agriculture Spraying` },
-            { icon: `emergency`,  label: `Search & Rescue` },
-            { icon: `domain`,     label: `Infrastructure Scan` },
-            { icon: `movie`,      label: `Cinematic Shoots` },
+            { icon: `grass`, label: `Agriculture Spraying` },
+            { icon: `emergency`, label: `Search & Rescue` },
+            { icon: `domain`, label: `Infrastructure Scan` },
+            { icon: `movie`, label: `Cinematic Shoots` },
           ].map((item) => (
             <span
               key={item.label}
@@ -473,15 +472,15 @@ function DroneVideoSection() {
 // -- Drone Hex Showcase (image section after video) -------------------------
 function DroneHexShowcase() {
   const specs = [
-    { label: "1 hr",  sub: "with 10 kg payload" },
+    { label: "1 hr", sub: "with 10 kg payload" },
     { label: "5 hrs", sub: "no-payload endurance" },
     { label: "10 kg", sub: "max lift capacity" },
   ]
   const features = [
     { icon: "flight_takeoff", text: "5-hour endurance in no-payload configuration" },
-    { icon: "camera",         text: "Gimbal-stabilised 4K + thermal dual optics" },
-    { icon: "shield",         text: "Redundant 6-motor fail-safe flight system" },
-    { icon: "location_on",   text: "RTK GPS precision — 2 cm positioning accuracy" },
+    { icon: "camera", text: "Gimbal-stabilised 4K + thermal dual optics" },
+    { icon: "shield", text: "Redundant 6-motor fail-safe flight system" },
+    { icon: "location_on", text: "RTK GPS precision — 2 cm positioning accuracy" },
   ]
   return (
     <section
@@ -729,7 +728,7 @@ function ProductShowcase() {
                   color: p.accent,
                   background: `${p.accent}18`,
                   border: `1px solid ${p.accent}40`,
-                  }}
+                }}
               >
                 {p.badge}
               </span>
@@ -827,20 +826,39 @@ function ProductShowcase() {
 // ── Use Cases Section ─────────────────────────────────────────────────────
 function UseCasesSection() {
   return (
-    <section className="bg-[#030508] py-12">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="text-center mb-8">
+    <section
+      className="relative overflow-hidden border-t border-white/[0.06] pt-7 pb-10 sm:pt-9 sm:pb-12"
+      style={{ background: 'linear-gradient(180deg, #050508 0%, #070a10 50%, #050508 100%)' }}
+    >
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[1px] pointer-events-none"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(74,225,118,0.4), transparent)' }}
+      />
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16">
+        <div className="text-center mb-7">
           <span
-            className="text-[11px] font-semibold uppercase tracking-wide text-emerald-400"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#4ae176] border border-[#4ae176]/25 bg-[#4ae176]/[0.05] mb-3"
+            style={{ fontFamily: 'JetBrains Mono, monospace' }}
           >
-            Applications
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4ae176] animate-pulse" />
+            Applications · Multi-Industry Fleet
           </span>
           <h2
-            className="text-[36px] sm:text-[44px] font-bold text-white mt-3 tracking-tight"
+            className="text-[30px] sm:text-[42px] font-bold text-white tracking-tight leading-tight"
+            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
           >
-            One Platform. Every Use Case.
+            One Platform.{' '}
+            <span
+              style={{
+                background: 'linear-gradient(90deg, #4ae176, #00f0ff)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
+              Every Use Case.
+            </span>
           </h2>
-          <p className="text-[15px] text-white/40 mt-3 max-w-xl mx-auto">
+          <p className="text-[14px] sm:text-[15px] text-white/50 mt-2.5 max-w-xl mx-auto">
             From crop spraying to cinematic aerial photography — DroneHub covers every professional mission.
           </p>
         </div>
@@ -850,14 +868,14 @@ function UseCasesSection() {
             <Link
               to="/drones"
               key={uc.id}
-              className="group relative rounded-2xl overflow-hidden cursor-pointer"
-              style={{ minHeight: '340px' }}
+              className="group relative rounded-2xl overflow-hidden cursor-pointer border border-white/[0.08] hover:border-[#00f0ff]/35 transition-all duration-300"
+              style={{ minHeight: '320px' }}
             >
               {/* Background image */}
               <img
                 src={uc.img}
                 alt={uc.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 "
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               {/* Dark overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
@@ -931,9 +949,9 @@ function MagniShowcase() {
   }, [triggered])
 
   const stats = [
-    { label: "8", unit: "hrs",  desc: "Battery Life",   delay: "stat-reveal-1" },
-    { label: "1.4", unit: "ft", desc: "Portability",    delay: "stat-reveal-2" },
-    { label: "2", unit: "min",  desc: "Setup Time",     delay: "stat-reveal-3" },
+    { label: "8", unit: "hrs", desc: "Battery Life", delay: "stat-reveal-1" },
+    { label: "1.4", unit: "ft", desc: "Portability", delay: "stat-reveal-2" },
+    { label: "2", unit: "min", desc: "Setup Time", delay: "stat-reveal-3" },
   ]
 
   return (
@@ -1024,100 +1042,100 @@ function MagniShowcase() {
               className="absolute left-[32%] sm:left-1/2 -translate-x-1/2 drone-fly-up w-[140px] sm:w-[200px] bottom-[68px] sm:bottom-[70px]"
             >
               <div className="flex flex-col items-center drone-hovering">
-              {/* ── SVG Hexacopter ── */}
-              <svg viewBox="0 0 200 130" className="w-[140px] sm:w-[200px] h-auto" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
-                <defs>
-                  <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%">
-                    <stop offset="0%" stopColor="#2a2a3a"/>
-                    <stop offset="100%" stopColor="#0d0d14"/>
-                  </radialGradient>
-                  <radialGradient id="motorGrad" cx="50%" cy="30%" r="60%">
-                    <stop offset="0%" stopColor="#444"/>
-                    <stop offset="100%" stopColor="#111"/>
-                  </radialGradient>
-                  <filter id="glow">
-                    <feGaussianBlur stdDeviation="2" result="blur"/>
-                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                  </filter>
-                </defs>
+                {/* ── SVG Hexacopter ── */}
+                <svg viewBox="0 0 200 130" className="w-[140px] sm:w-[200px] h-auto" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
+                  <defs>
+                    <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%">
+                      <stop offset="0%" stopColor="#2a2a3a" />
+                      <stop offset="100%" stopColor="#0d0d14" />
+                    </radialGradient>
+                    <radialGradient id="motorGrad" cx="50%" cy="30%" r="60%">
+                      <stop offset="0%" stopColor="#444" />
+                      <stop offset="100%" stopColor="#111" />
+                    </radialGradient>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="2" result="blur" />
+                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                  </defs>
 
-                {/* ── 6 arms radiating from center ── */}
-                {[0,60,120,180,240,300].map((angle, i) => {
-                  const rad = (angle * Math.PI) / 180
-                  const x2 = 100 + Math.cos(rad) * 62
-                  const y2 = 65 + Math.sin(rad) * 42
-                  return (
-                    <line key={i}
-                      x1="100" y1="65"
-                      x2={x2} y2={y2}
-                      stroke="#333" strokeWidth="4" strokeLinecap="round"
-                    />
-                  )
-                })}
+                  {/* ── 6 arms radiating from center ── */}
+                  {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+                    const rad = (angle * Math.PI) / 180
+                    const x2 = 100 + Math.cos(rad) * 62
+                    const y2 = 65 + Math.sin(rad) * 42
+                    return (
+                      <line key={i}
+                        x1="100" y1="65"
+                        x2={x2} y2={y2}
+                        stroke="#333" strokeWidth="4" strokeLinecap="round"
+                      />
+                    )
+                  })}
 
-                {/* ── Central body ── */}
-                <ellipse cx="100" cy="65" rx="22" ry="14" fill="url(#bodyGrad)" stroke="#444" strokeWidth="1.5"/>
-                {/* Body top dome */}
-                <ellipse cx="100" cy="60" rx="14" ry="8" fill="#1e1e2e" stroke="#555" strokeWidth="1"/>
-                {/* LED status light */}
-                <circle cx="100" cy="58" r="2.5" fill="#00f0ff" style={{ filter: "drop-shadow(0 0 4px #00f0ff)" }}/>
-                {/* Body bottom */}
-                <ellipse cx="100" cy="70" rx="18" ry="8" fill="#141420" stroke="#333" strokeWidth="1"/>
+                  {/* ── Central body ── */}
+                  <ellipse cx="100" cy="65" rx="22" ry="14" fill="url(#bodyGrad)" stroke="#444" strokeWidth="1.5" />
+                  {/* Body top dome */}
+                  <ellipse cx="100" cy="60" rx="14" ry="8" fill="#1e1e2e" stroke="#555" strokeWidth="1" />
+                  {/* LED status light */}
+                  <circle cx="100" cy="58" r="2.5" fill="#00f0ff" style={{ filter: "drop-shadow(0 0 4px #00f0ff)" }} />
+                  {/* Body bottom */}
+                  <ellipse cx="100" cy="70" rx="18" ry="8" fill="#141420" stroke="#333" strokeWidth="1" />
 
-                {/* ── 6 motor pods + spinning propellers ── */}
-                {[0,60,120,180,240,300].map((angle, i) => {
-                  const rad = (angle * Math.PI) / 180
-                  const mx = 100 + Math.cos(rad) * 62
-                  const my = 65 + Math.sin(rad) * 42
-                  const spinStyle = {
-                    transformOrigin: `${mx}px ${my}px`,
-                    animation: `propeller-spin ${i % 2 === 0 ? "0.3s" : "0.35s"} linear infinite`,
-                  }
-                  return (
-                    <g key={i}>
-                      {/* Motor pod */}
-                      <circle cx={mx} cy={my} r="7" fill="url(#motorGrad)" stroke="#555" strokeWidth="1"/>
-                      <circle cx={mx} cy={my} r="3" fill="#222" stroke="#666" strokeWidth="0.5"/>
-                      {/* Propeller blades */}
-                      <g style={spinStyle}>
-                        <ellipse cx={mx} cy={my - 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`}/>
-                        <ellipse cx={mx} cy={my + 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`}/>
+                  {/* ── 6 motor pods + spinning propellers ── */}
+                  {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+                    const rad = (angle * Math.PI) / 180
+                    const mx = 100 + Math.cos(rad) * 62
+                    const my = 65 + Math.sin(rad) * 42
+                    const spinStyle = {
+                      transformOrigin: `${mx}px ${my}px`,
+                      animation: `propeller-spin ${i % 2 === 0 ? "0.3s" : "0.35s"} linear infinite`,
+                    }
+                    return (
+                      <g key={i}>
+                        {/* Motor pod */}
+                        <circle cx={mx} cy={my} r="7" fill="url(#motorGrad)" stroke="#555" strokeWidth="1" />
+                        <circle cx={mx} cy={my} r="3" fill="#222" stroke="#666" strokeWidth="0.5" />
+                        {/* Propeller blades */}
+                        <g style={spinStyle}>
+                          <ellipse cx={mx} cy={my - 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`} />
+                          <ellipse cx={mx} cy={my + 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`} />
+                        </g>
                       </g>
-                    </g>
-                  )
-                })}
+                    )
+                  })}
 
-                {/* ── Landing gear legs ── */}
-                <line x1="85" y1="77" x2="80" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
-                <line x1="115" y1="77" x2="120" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
-                <line x1="78" y1="92" x2="84" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
-                <line x1="116" y1="92" x2="122" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
+                  {/* ── Landing gear legs ── */}
+                  <line x1="85" y1="77" x2="80" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="115" y1="77" x2="120" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="78" y1="92" x2="84" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="116" y1="92" x2="122" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round" />
 
-                {/* ── Camera gimbal ── */}
-                <line x1="100" y1="78" x2="100" y2="88" stroke="#444" strokeWidth="2"/>
-                <circle cx="100" cy="93" r="6" fill="#1a1a2a" stroke="#555" strokeWidth="1.5"/>
-                <circle cx="100" cy="93" r="3.5" fill="#0a0a14" stroke="#00f0ff" strokeWidth="0.8" style={{ filter: "drop-shadow(0 0 3px #00f0ff)" }}/>
-                <circle cx="100" cy="93" r="1.5" fill="#00f0ff" opacity="0.8"/>
-              </svg>
+                  {/* ── Camera gimbal ── */}
+                  <line x1="100" y1="78" x2="100" y2="88" stroke="#444" strokeWidth="2" />
+                  <circle cx="100" cy="93" r="6" fill="#1a1a2a" stroke="#555" strokeWidth="1.5" />
+                  <circle cx="100" cy="93" r="3.5" fill="#0a0a14" stroke="#00f0ff" strokeWidth="0.8" style={{ filter: "drop-shadow(0 0 3px #00f0ff)" }} />
+                  <circle cx="100" cy="93" r="1.5" fill="#00f0ff" opacity="0.8" />
+                </svg>
 
-              {/* Suspension cable */}
-              <div
-                className={`h-[56px] sm:h-[90px] ${triggered ? "drone-rope" : ""}`}
-                style={{
-                  width: "2px",
-                  background: "linear-gradient(to bottom, rgba(50,50,70,0.9), rgba(50,50,70,0.3))",
-                  transformOrigin: "top",
-                }}
-              />
-              {/* Magnetometer sensor pod */}
-              <div
-                className="w-4 h-4 sm:w-6 sm:h-6 rounded-full"
-                style={{
-                  background: "radial-gradient(circle at 35% 35%, #2a2a3a, #0d0d14)",
-                  border: "1.5px solid rgba(74,225,118,0.6)",
-                  boxShadow: "0 0 10px rgba(74,225,118,0.4)",
-                }}
-              />
+                {/* Suspension cable */}
+                <div
+                  className={`h-[56px] sm:h-[90px] ${triggered ? "drone-rope" : ""}`}
+                  style={{
+                    width: "2px",
+                    background: "linear-gradient(to bottom, rgba(50,50,70,0.9), rgba(50,50,70,0.3))",
+                    transformOrigin: "top",
+                  }}
+                />
+                {/* Magnetometer sensor pod */}
+                <div
+                  className="w-4 h-4 sm:w-6 sm:h-6 rounded-full"
+                  style={{
+                    background: "radial-gradient(circle at 35% 35%, #2a2a3a, #0d0d14)",
+                    border: "1.5px solid rgba(74,225,118,0.6)",
+                    boxShadow: "0 0 10px rgba(74,225,118,0.4)",
+                  }}
+                />
               </div>
             </div>
           )}
@@ -1172,10 +1190,10 @@ function MagniShowcase() {
         {/* Feature bullets below */}
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
           {[
-            { icon: "battery_full",  text: "8-hr endurance" },
-            { icon: "straighten",    text: "1.4 ft compact" },
-            { icon: "timer",         text: "2-min setup" },
-            { icon: "hub",           text: "Zero interference" },
+            { icon: "battery_full", text: "8-hr endurance" },
+            { icon: "straighten", text: "1.4 ft compact" },
+            { icon: "timer", text: "2-min setup" },
+            { icon: "hub", text: "Zero interference" },
           ].map((f) => (
             <div key={f.text} className="flex items-center gap-2 text-white/60 text-[13px]">
               <span className="material-symbols-outlined text-[#4ae176]" style={{ fontSize: "16px", fontVariationSettings: "\"FILL\" 1" }}>{f.icon}</span>
@@ -1361,7 +1379,7 @@ function AerialVideoHero() {
     setSceneIdx(idx)
     window.requestAnimationFrame(() => {
       videoRef.current?.load()
-      videoRef.current?.play().catch(() => {})
+      videoRef.current?.play().catch(() => { })
     })
   }
 
@@ -1391,7 +1409,7 @@ function AerialVideoHero() {
       bumperTimerRef.current = window.setTimeout(() => {
         if (videoRef.current) {
           videoRef.current.currentTime = startOffset
-          videoRef.current.play().catch(() => {})
+          videoRef.current.play().catch(() => { })
         }
         setShowBrandCard(false)
       }, 2500)
@@ -1404,9 +1422,8 @@ function AerialVideoHero() {
       <video
         key={HERO_VIDEO_SOURCES[sceneIdx].id}
         ref={videoRef}
-        className={`absolute inset-0 w-full h-full object-cover scale-[1.02] transition-opacity duration-500 ${
-          videoReady ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`absolute inset-0 w-full h-full object-cover scale-[1.02] transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         autoPlay
         muted
         playsInline
@@ -1420,9 +1437,8 @@ function AerialVideoHero() {
 
       {/* Solid DroneHub Brand Bumper (covers intro seek + outro so external logo never flashes) */}
       <div
-        className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-300 pointer-events-none bg-[#050508] ${
-          showBrandCard || !videoReady ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-300 pointer-events-none bg-[#050508] ${showBrandCard || !videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         style={{
           backgroundImage:
             'radial-gradient(ellipse 65% 55% at 50% 50%, rgba(0,240,255,0.12) 0%, transparent 70%)',
@@ -1554,7 +1570,7 @@ function Home() {
         const popular = list.filter((d) => d.status === 'available' && (d.popular || d.recommended))
         setFeaturedDrones((popular.length >= 6 ? popular : list).slice(0, 6))
       })
-      .catch(() => {})
+      .catch(() => { })
     return () => {
       alive = false
     }
@@ -1761,10 +1777,10 @@ function Home() {
         </div>
       </section>
 
-{/* ── STATS BANNER (animated) ──────────────────────────────────────────── */}
+      {/* ── STATS BANNER (animated) ──────────────────────────────────────────── */}
       <AnimatedStatsBanner />
 
-            {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
+      {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-6">
