@@ -462,7 +462,7 @@ function DroneVideoSection() {
       </div>
 
       {/* Bottom fade to page background */}
-      <div className="h-10 sm:h-14" style={{ background: `linear-gradient(to bottom, transparent, #050508)` }} />
+      <div className="h-4 sm:h-6" style={{ background: `linear-gradient(to bottom, transparent, #050508)` }} />
     </section>
   )
 }
@@ -484,10 +484,14 @@ function DroneHexShowcase() {
   ]
   return (
     <section
-      className="relative overflow-hidden"
+      className="relative overflow-hidden border-t border-white/[0.06]"
       style={{ background: "linear-gradient(180deg, #050508 0%, #07090e 50%, #050508 100%)" }}
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-16">
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[1px] pointer-events-none"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(0,240,255,0.4), transparent)" }}
+      />
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-7 sm:py-10">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-14">
 
           {/* Left image */}
